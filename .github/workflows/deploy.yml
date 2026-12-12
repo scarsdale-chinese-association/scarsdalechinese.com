@@ -53,7 +53,7 @@ jobs:
           fi
           mkdir -p "$RUNNER_TEMP/live"
           if git fetch --depth=1 origin deploy && git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/live" \
-             && diff -rq "$RUNNER_TEMP/live" dist; then
+             && diff -rq -x .nojekyll "$RUNNER_TEMP/live" dist; then
             echo "Built site matches the live site; nothing to publish."
             echo "publish=false" >> "$GITHUB_OUTPUT"
           else
