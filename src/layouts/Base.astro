@@ -98,8 +98,8 @@ const zhPath = locale === "zh" ? pathname : switchLocalePath(pathname, "en");
   </head>
   <body class="flex min-h-screen flex-col">
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-red">{t("a11y.skip")}</a>
-    <AnnouncementBar locale={locale} />
     <Header locale={locale} />
+    <AnnouncementBar locale={locale} />
     <main id="main" class="flex-1">
       <slot />
     </main>

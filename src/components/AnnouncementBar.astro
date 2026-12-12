@@ -1,8 +1,8 @@
 ---
 /**
- * Slim site-wide notice above the header, driven by `announcement` in src/lib/site.ts.
+ * Prominent site-wide notice directly below the header, driven by `announcement` in src/lib/site.ts.
  * It disappears on its own after `until` (UTC date), because the site rebuilds daily.
- * Set `announcement` to null to remove it sooner.
+ * Set `announcement` to null to remove it sooner. Hidden on the page it links to.
  */
 import { announcement } from "../lib/site";
 import { localizePath, useTranslations, type Locale } from "../i18n/utils";
@@ -10,13 +10,14 @@ interface Props { locale?: Locale; }
 const { locale = "en" } = Astro.props;
 const t = useTranslations(locale);
 const today = new Date().toISOString().slice(0, 10);
-const show = announcement && today <= announcement.until;
+const href = announcement ? localizePath(announcement.href, locale) : "";
+const show = announcement && today <= announcement.until && Astro.url.pathname !== href;
 ---
 {show && announcement && (
-  <div class="bg-ink text-cream">
-    <div class="container-site flex flex-col gap-1 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-center sm:gap-3">
-      <p>{locale === "zh" ? announcement.textZh : announcement.text}</p>
-      <a href={localizePath(announcement.href, locale)} class="shrink-0 font-semibold text-gold hover:underline">{t("banner.read")}</a>
+  <aside class="border-y-4 border-gold bg-ink text-white" aria-label={t("banner.label")}>
+    <div class="container-site flex flex-col items-start gap-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:gap-8 sm:py-6">
+      <p class="text-lg font-bold leading-snug sm:text-xl">{locale === "zh" ? announcement.textZh : announcement.text}</p>
+      <a href={href} class="inline-flex shrink-0 items-center rounded-md bg-gold px-6 py-3 text-base font-bold text-ink shadow-card transition hover:bg-gold-light">{t("banner.read")}</a>
     </div>
-  </div>
+  </aside>
 )}
