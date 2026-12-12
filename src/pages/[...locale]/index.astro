@@ -5,6 +5,7 @@ import Base from "../../layouts/Base.astro";
 import Hero from "../../components/Hero.astro";
 import SectionHeading from "../../components/SectionHeading.astro";
 import EventCard from "../../components/EventCard.astro";
+import FeaturedEvent from "../../components/FeaturedEvent.astro";
 import MembershipForm from "../../components/MembershipForm.astro";
 import ContactForm from "../../components/ContactForm.astro";
 import BoardGrid from "../../components/BoardGrid.astro";
@@ -37,9 +38,13 @@ const showcase = upcoming.length ? upcoming.slice(0, 3) : all.slice(0, 3);
         <SectionHeading title={upcoming.length ? t("home.upcoming") : t("home.recent")} intro={upcoming.length ? t("home.upcomingIntro") : t("home.recentIntro")} />
         <a href={l("/events/")} class="btn-outline shrink-0">{t("home.allEvents")}</a>
       </div>
-      <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-        {showcase.map((e) => <EventCard event={e} locale={locale} />)}
-      </div>
+      {upcoming.length > 0 && upcoming.length <= 2 ? (
+        <div class="mt-10 space-y-8">{upcoming.map((e) => <FeaturedEvent event={e} locale={locale} />)}</div>
+      ) : (
+        <div class="mt-10 flex flex-wrap justify-center gap-6">
+          {showcase.map((e) => <div class="flex w-full sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"><EventCard event={e} locale={locale} /></div>)}
+        </div>
+      )}
     </div>
   </section>
 

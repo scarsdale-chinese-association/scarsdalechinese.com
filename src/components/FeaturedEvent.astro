@@ -1,0 +1,80 @@
+---
+/**
+ * Wide panel for an upcoming event, used when there are only one or two, so a lone event
+ * doesn't sit in an otherwise empty three-column grid. Shows the whole flyer (never cropped),
+ * a date block, time and place with a map link, and the RSVP and details buttons.
+ */
+import { Image } from "astro:assets";
+import { getEntry } from "astro:content";
+import type { CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
+import { localizePath, useTranslations, type Locale } from "../i18n/utils";
+interface Props { event: CollectionEntry<"events">; locale?: Locale; }
+const { event, locale = "en" } = Astro.props;
+const t = useTranslations(locale);
+const d = event.data;
+const zh = locale === "zh" ? await getEntry("eventsZh", event.id) : undefined;
+const title = zh?.data.title ?? (locale === "zh" ? d.titleZh : undefined) ?? d.title;
+const subtitle = locale === "zh" ? (title !== d.title ? d.title : undefined) : d.titleZh;
+const summary = zh?.data.summary ?? d.summary;
+const time = zh?.data.time ?? d.time;
+const location = zh?.data.location ?? d.location;
+const address = zh?.data.address ?? d.address;
+const rsvpLabel = zh?.data.rsvpLabel ?? d.rsvpLabel ?? t("event.rsvpDefault");
+const detail = localizePath(`/events/${event.id}/`, locale);
+// Event dates are stored as UTC midnight, so format in UTC.
+const tag = locale === "zh" ? "zh-CN" : "en-US";
+const month = locale === "zh" ? `${d.date.getUTCMonth() + 1}月` : d.date.toLocaleString("en-US", { month: "short", timeZone: "UTC" }).toUpperCase();
+const day = d.date.getUTCDate();
+const weekday = new Intl.DateTimeFormat(tag, { weekday: "long", timeZone: "UTC" }).format(d.date);
+const fullDate = new Intl.DateTimeFormat(tag, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }).format(d.date);
+const mapQuery = [d.location, d.address].filter(Boolean).join(", ");
+const mapUrl = mapQuery ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}` : undefined;
+---
+<article class="overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-line/60 md:grid md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
+  <a href={detail} class="flex items-center justify-center bg-cream p-5 sm:p-8" tabindex="-1" aria-hidden="true">
+    {d.image ? (
+      <Image src={d.image} alt="" class="h-auto w-full max-w-[380px] rounded-lg shadow-card" widths={[380, 760]} sizes="380px" />
+    ) : (
+      <div class="grid aspect-square w-full max-w-[380px] place-items-center rounded-lg bg-white text-7xl text-red/30">福</div>
+    )}
+  </a>
+  <div class="flex flex-col justify-center p-6 sm:p-10">
+    <div class="flex items-center gap-4">
+      <div class="w-20 shrink-0 overflow-hidden rounded-xl text-center shadow-card ring-1 ring-line/60">
+        <div class="bg-red py-1 text-xs font-bold uppercase tracking-widest text-white">{month}</div>
+        <div class="bg-white py-1.5 text-3xl font-bold leading-tight text-ink">{day}</div>
+      </div>
+      <div>
+        <p class="text-lg font-bold text-ink">{weekday}</p>
+        <p class="text-muted">{fullDate}</p>
+      </div>
+    </div>
+    <h3 class="mt-6 text-2xl font-bold leading-snug text-ink sm:text-3xl"><a href={detail} class="hover:text-red">{title}</a></h3>
+    {subtitle && <p lang={locale === "zh" ? "en" : "zh-CN"} class="mt-1 text-muted">{subtitle}</p>}
+    <p class="mt-4 text-[15px] leading-relaxed text-ink/80">{summary}</p>
+    <ul class="mt-6 space-y-3 text-[15px]">
+      {time && (
+        <li class="flex gap-3"><Icon name="clock" class="mt-0.5 h-5 w-5 shrink-0 text-red" /><span class="font-semibold text-ink">{time}</span></li>
+      )}
+      {location && (
+        <li class="flex gap-3">
+          <Icon name="pin" class="mt-0.5 h-5 w-5 shrink-0 text-red" />
+          <span>
+            <span class="font-semibold text-ink">{location}</span>
+            {address && <span class="block text-muted">{address}</span>}
+            {mapUrl && <a href={mapUrl} class="text-sm font-semibold text-red hover:underline" target="_blank" rel="noopener">{t("event.directions")} →</a>}
+          </span>
+        </li>
+      )}
+    </ul>
+    <div class="mt-8 flex flex-wrap gap-3">
+      {d.rsvpUrl ? (
+        <a href={d.rsvpUrl} class="btn-red" rel="noopener">{rsvpLabel}</a>
+      ) : (
+        <a href={`${detail}#rsvp`} class="btn-red">{t("event.rsvpAnchor")}</a>
+      )}
+      <a href={detail} class="btn-outline">{t("event.details")}</a>
+    </div>
+  </div>
+</article>
