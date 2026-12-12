@@ -3,7 +3,17 @@ name: Build and deploy
 on:
   push:
     branches: [main]
+  # Daily rebuild so events move from "Upcoming" to "Past" without anyone pushing.
+  # 09:00 UTC is 4-5 AM in Scarsdale. Upcoming/past is decided at build time against the
+  # UTC date, so an event stays upcoming through its own day and turns past the next morning.
+  schedule:
+    - cron: "0 9 * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Republish even if the built site is unchanged"
+        type: boolean
+        default: false
 
 concurrency:
   group: deploy
@@ -33,9 +43,27 @@ jobs:
           PUBLIC_STRIPE_DONATE_LINK: ${{ vars.PUBLIC_STRIPE_DONATE_LINK }}
           PUBLIC_GA_ID: ${{ vars.PUBLIC_GA_ID }}
 
+      # Scheduled and manual runs only publish when the built site differs from what is live,
+      # so Hostinger is not redeployed every night for nothing. Pushes to main always publish.
+      - name: Compare with the live deploy branch
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "true" ]; then
+            echo "publish=true" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          mkdir -p "$RUNNER_TEMP/live"
+          if git fetch --depth=1 origin deploy && git archive FETCH_HEAD | tar -x -C "$RUNNER_TEMP/live" \
+             && diff -rq "$RUNNER_TEMP/live" dist; then
+            echo "Built site matches the live site; nothing to publish."
+            echo "publish=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+
       # Hostinger's Git deploy copies files from a branch into public_html without building,
       # so we publish the built site to the `deploy` branch and Hostinger auto-deploys that.
       - name: Publish dist/ to the deploy branch
+        if: steps.changed.outputs.publish == 'true'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

@@ -81,8 +81,10 @@ home page and Events page with an RSVP form. Say "in English and Chinese" and it
 `src/content/events-zh/<slug>.md` so the `/zh/` pages show the event in Chinese. RSVPs land in the `rsvp` tab of the Sheet. If tickets are
 sold elsewhere (Eventbrite, a Google Form), say so and it sets `rsvpUrl` instead of showing the RSVP form.
 
-**After an event.** Nothing to do: once the date passes it moves to "Past events" automatically. If you
-have photos or a recap, "Add a recap and these three photos to the Lunar New Year Gala event page".
+**After an event.** Nothing to do: the site rebuilds itself every morning around 4–5 AM, and the day after
+an event it moves to "Past events" and its RSVP form disappears. GitHub pauses scheduled runs if the repo
+has no commits for 60 days; if past events stop moving, open GitHub → Actions → "Build and deploy" and
+re-enable it (or just push any change). If you have photos or a recap, "Add a recap and these three photos to the Lunar New Year Gala event page".
 
 **Add or change a sponsor.** "Add Acme Dental as a sponsor-tier sponsor with this flyer and link to
 acmedental.com" → `src/content/data/sponsors.json` + image in `src/assets/sponsors/`. Tiers are `top`,

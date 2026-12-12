@@ -8,5 +8,5 @@
 - `src/pages/404.astro` is the one page outside the locale folder: Hostinger serves it for any missing URL, so it is bilingual.
 - Forms: every `<form data-sca-form="…">` is handled by `src/components/FormScript.astro`, which posts JSON to the Apps Script endpoint. Keep the honeypot `_gotcha` field.
 - Images go in `src/assets/` and are rendered with `<Image>` from `astro:assets` so they are resized and converted at build time. Only put files in `public/` when they must keep their exact bytes (favicon, .htaccess, board headshots).
-- Deploy: push to `main`; `.github/workflows/deploy.yml` builds and force-pushes `dist/` to the `deploy` branch, which Hostinger publishes. Never edit the `deploy` branch by hand.
+- Deploy: push to `main`; `.github/workflows/deploy.yml` builds and force-pushes `dist/` to the `deploy` branch, which Hostinger publishes. Never edit the `deploy` branch by hand. It also runs daily at 09:00 UTC (and on manual dispatch) so upcoming events turn past on their own; those runs publish only if the built output differs from the live `deploy` branch, so builds must stay deterministic (no build timestamps in the output). Upcoming/past compares against the UTC date at build time; do not set `TZ` in the workflow.
 - Run `npm run build` before committing; it type-checks content frontmatter against the schemas.
