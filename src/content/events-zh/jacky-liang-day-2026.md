@@ -12,4 +12,6 @@ location: "Chase Park"
 **时间：** 2026 年 12 月 12 日（星期六）下午 1:30 – 3:30
 **地点：** Chase Park，32 Chase Road, Scarsdale, NY 10583
 
+阅读斯卡斯代尔华人协会[致纽约市及纽约州官员的信](/zh/statements/letter-to-nyc-nys-officials-2026-12/)。
+
 主办单位：OCA-WHV、斯卡斯代尔华人协会（SCA）、WACA、Project Ready、HXGNY、HXNYC、ECA。

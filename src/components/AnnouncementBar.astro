@@ -1,0 +1,22 @@
+---
+/**
+ * Slim site-wide notice above the header, driven by `announcement` in src/lib/site.ts.
+ * It disappears on its own after `until` (UTC date), because the site rebuilds daily.
+ * Set `announcement` to null to remove it sooner.
+ */
+import { announcement } from "../lib/site";
+import { localizePath, useTranslations, type Locale } from "../i18n/utils";
+interface Props { locale?: Locale; }
+const { locale = "en" } = Astro.props;
+const t = useTranslations(locale);
+const today = new Date().toISOString().slice(0, 10);
+const show = announcement && today <= announcement.until;
+---
+{show && announcement && (
+  <div class="bg-ink text-cream">
+    <div class="container-site flex flex-col gap-1 py-2.5 text-sm sm:flex-row sm:items-center sm:justify-center sm:gap-3">
+      <p>{locale === "zh" ? announcement.textZh : announcement.text}</p>
+      <a href={localizePath(announcement.href, locale)} class="shrink-0 font-semibold text-gold hover:underline">{t("banner.read")}</a>
+    </div>
+  </div>
+)}

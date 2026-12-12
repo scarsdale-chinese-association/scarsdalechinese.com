@@ -21,6 +21,7 @@ const year = new Date().getFullYear();
         {nav.map((i) => (<li><a href={l(i.href)} class="hover:text-gold">{locale === "zh" ? i.labelZh : i.label}</a></li>))}
         <li><a href={l("/join/")} class="font-semibold text-white hover:text-gold">{t("footer.becomeMember")}</a></li>
         <li><a href={`${l("/sponsors/")}#become-a-sponsor`} class="hover:text-gold">{t("footer.becomeSponsor")}</a></li>
+        <li><a href={l("/statements/")} class="hover:text-gold">{t("footer.statements")}</a></li>
       </ul>
     </div>
     <div>

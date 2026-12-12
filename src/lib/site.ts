@@ -44,6 +44,17 @@ export const membership = {
  */
 export const formEndpoint: string = import.meta.env.PUBLIC_FORM_ENDPOINT ?? "";
 
+/**
+ * Site-wide notice bar above the header (see src/components/AnnouncementBar.astro).
+ * Shown until `until` (YYYY-MM-DD, inclusive); set to null to remove it.
+ */
+export const announcement: { text: string; textZh: string; href: string; until: string } | null = {
+  text: "SCA's letter to New York City and New York State officials following the death of Jacky Liang.",
+  textZh: "斯卡斯代尔华人协会就 Jacky Liang 不幸遇难一事致纽约市及纽约州官员的信。",
+  href: "/statements/letter-to-nyc-nys-officials-2026-12/",
+  until: "2027-01-11",
+};
+
 /** Header and footer navigation. `label` is English, `labelZh` is shown on /zh/ pages. */
 export const nav = [
   { label: "Events", labelZh: "活动", href: "/events/" },

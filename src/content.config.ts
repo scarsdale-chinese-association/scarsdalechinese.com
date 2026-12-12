@@ -79,4 +79,22 @@ const faq = defineCollection({
   }),
 });
 
-export const collections = { events, eventsZh, board, sponsors, faq };
+/** Public letters and statements. `pdf` is a path under public/ to the original document. */
+const statements = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/statements" }),
+  schema: z.object({
+    title: z.string(),
+    date: z.coerce.date(),
+    summary: z.string(),
+    pdf: z.string().optional(),
+  }),
+});
+/** Chinese twin of a statement: same file name as the English one. */
+const statementsZh = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/statements-zh" }),
+  schema: z.object({
+    title: z.string(),
+    summary: z.string(),
+  }),
+});
+export const collections = { events, eventsZh, board, sponsors, faq, statements, statementsZh };

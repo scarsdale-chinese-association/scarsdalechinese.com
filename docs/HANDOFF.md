@@ -86,6 +86,13 @@ an event it moves to "Past events" and its RSVP form disappears. GitHub pauses s
 has no commits for 60 days; if past events stop moving, open GitHub → Actions → "Build and deploy" and
 re-enable it (or just push any change). If you have photos or a recap, "Add a recap and these three photos to the Lunar New Year Gala event page".
 
+**Post a statement or public letter.** "Add this letter as a statement" (attach the PDF) → the text goes in
+`src/content/statements/<slug>.md`, the PDF in `public/statements/`, and a Chinese translation in
+`src/content/statements-zh/<slug>.md` (have a board member check it; the English is the official version).
+It appears at /statements/ and is linked from the footer. To flag it on every page for a while, say "add a
+banner for it until <date>": that sets `announcement` in `src/lib/site.ts`, and the banner disappears on
+its own after that date. Say "remove the banner" to take it down sooner.
+
 **Add or change a sponsor.** "Add Acme Dental as a sponsor-tier sponsor with this flyer and link to
 acmedental.com" → `src/content/data/sponsors.json` + image in `src/assets/sponsors/`. Tiers are `top`,
 `sponsor`, `partner`.

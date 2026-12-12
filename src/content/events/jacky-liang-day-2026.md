@@ -19,4 +19,6 @@ Join neighbors from across Westchester at Chase Park in Scarsdale for a vigil an
 **When:** Saturday, December 12, 2026, 1:30 – 3:30 PM
 **Where:** Chase Park, 32 Chase Road, Scarsdale, NY 10583
 
+Read SCA's [letter to New York City and New York State officials](/statements/letter-to-nyc-nys-officials-2026-12/) following Mr. Liang's death.
+
 Organized by OCA-WHV, the Scarsdale Chinese Association (SCA), WACA, Project Ready, HXGNY, HXNYC and ECA.
